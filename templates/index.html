@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>TuringLab — Le calcul en mouvement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="TuringLab accueil"><span class="brand-mark">T</span><span>Turing<span class="brand-light">Lab</span></span></a>
+    <div class="top-note"><span class="live-dot"></span> LABORATOIRE INTERACTIF <span class="top-divider">/</span> INFORMATIQUE THÉORIQUE</div>
+    <a class="about-link" href="#concept">Le concept <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> DES IDÉES QUI ONT CHANGÉ LE MONDE</div>
+        <h1>Le calcul,<br><span>en mouvement.</span></h1>
+        <p>Entrez dans la logique d’une machine de Turing. Suivez chaque symbole, chaque décision, chaque pas vers le résultat.</p>
+      </div>
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div>
+        <div class="orbit-core">T<span>·</span></div>
+        <div class="orbit-label label-a">ÉTAT</div><div class="orbit-label label-b">SYMBOL</div><div class="orbit-label label-c">MOVE</div>
+        <span class="orbit-node node-a"></span><span class="orbit-node node-b"></span><span class="orbit-node node-c"></span>
+      </div>
+      <div class="hero-index"><span>01</span> / SIMULATION</div>
+    </section>
+
+    <section class="simulator" aria-labelledby="sim-title">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> À VOUS DE JOUER</div><h2 id="sim-title">La machine, entre vos mains.</h2></div>
+        <div class="machine-tag"><span class="live-dot"></span> MACHINE DÉTERMINISTE <span class="tag-divider">·</span> 1 RUBAN</div>
+      </div>
+
+      <div class="workspace">
+        <aside class="setup-panel">
+          <div class="panel-title"><span class="panel-number">01</span><span>CONFIGURATION</span></div>
+          <label class="field-label" for="machine-select">MACHINE DE DÉMONSTRATION</label>
+          <div class="select-wrap"><select id="machine-select" disabled><option>Chargement…</option></select><span class="select-icon">⌄</span></div>
+          <p class="machine-description" id="machine-description"></p>
+          <div class="field-heading"><label class="field-label" for="input-value">ENTRÉE BINAIRE</label><span class="field-hint">0, 1</span></div>
+          <div class="input-wrap"><span class="input-prefix">IN</span><input id="input-value" value="101" autocomplete="off" spellcheck="false" aria-describedby="input-error"><button id="clear-input" class="clear-button" type="button" aria-label="Effacer l'entrée">×</button></div>
+          <div id="input-error" class="input-error" role="alert"></div>
+          <div class="limit-row"><label class="field-label" for="max-steps">LIMITE D’ÉTAPES</label><div class="limit-control"><button id="limit-minus" type="button" aria-label="Diminuer la limite">−</button><input id="max-steps" type="number" value="500" min="1" max="100000"><button id="limit-plus" type="button" aria-label="Augmenter la limite">+</button></div></div>
+          <button id="load-button" class="load-button" type="button" disabled><span>Charger l’entrée</span><span aria-hidden="true">↗</span></button>
+          <div class="preset-note"><span class="preset-icon">i</span><span>Modifiez l’entrée à tout moment. Chargez-la pour réinitialiser le ruban.</span></div>
+        </aside>
+
+        <div class="machine-panel">
+          <div class="panel-title machine-panel-title"><span class="panel-number">02</span><span>ESPACE DE CALCUL</span><span class="machine-serial">TL–01 <span>● EN LIGNE</span></span></div>
+          <div class="machine-topline"><div><span class="muted-label">ÉTAT ACTUEL</span><div id="current-state" class="state-value">—</div></div><div class="step-counter"><span class="muted-label">ÉTAPES</span><strong id="step-count">0</strong></div></div>
+          <div class="tape-caption"><span>RUBAN <span class="tape-symbol-note">· = cellule blanche</span></span><span class="tape-caption-right"><span class="tape-key"></span> CELLULE LUE</span></div>
+          <div class="tape-viewport" id="tape-viewport" aria-label="Ruban de la machine de Turing" tabindex="0"><div id="tape" class="tape"></div></div>
+          <div class="head-caption"><span class="head-arrow">↑</span><span>TÊTE DE LECTURE / ÉCRITURE</span><span id="head-position" class="head-position">POSITION 0</span></div>
+          <div class="machine-bottomline"><div id="result-message" class="result-message" role="status"><span class="result-dot"></span><span>Prête à démarrer.</span></div><div id="transition-readout" class="transition-readout">—</div></div>
+          <p class="rule-help">Une règle indique : <strong>état actuel + symbole lu → symbole écrit, déplacement, nouvel état</strong>.</p>
+          <div class="controls"><button id="reset-button" class="control-button reset-button" type="button" disabled><span>↺</span> Réinitialiser</button><div class="control-main"><button id="step-button" class="control-button step-button" type="button" disabled><span>▶|</span> Étape</button><button id="run-button" class="control-button run-button" type="button" disabled><span>▶</span> Lancer</button><button id="pause-button" class="control-button pause-button" type="button" disabled><span>Ⅱ</span> Pause</button></div></div>
+          <div class="state-legend"><span><i class="legend-chip initial-chip"></i> ÉTAT INITIAL</span><span><i class="legend-chip accept-chip"></i> ÉTAT FINAL</span><span><i class="legend-chip reject-chip"></i> REJET</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="concept" id="concept">
+      <div class="concept-label"><span class="eyebrow-line"></span> L’IDÉE EN BREF</div>
+      <div class="concept-main"><h2>Une machine simple.<br><span>Des possibilités infinies.</span></h2><p>Imaginée par Alan Turing en 1936, la machine de Turing est un modèle théorique du calcul. Elle lit et écrit des symboles sur un ruban, un à la fois. À chaque étape, une règle lui dit quoi écrire, où bouger et quel état adopter.</p></div>
+      <div class="concept-steps"><div><span class="concept-step-no">01</span><strong>Lire</strong><small>Un symbole sur le ruban</small></div><span class="concept-arrow">→</span><div><span class="concept-step-no">02</span><strong>Décider</strong><small>Suivre une règle de transition</small></div><span class="concept-arrow">→</span><div><span class="concept-step-no">03</span><strong>Agir</strong><small>Écrire, puis se déplacer</small></div></div>
+    </section>
+
+    <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">T</span><span>Turing<span class="brand-light">Lab</span></span></a><span>UN HOMMAGE À ALAN TURING & ADA LOVELACE</span><span class="footer-year">THÉORIE · LOGIQUE · CALCUL</span></footer>
+  </main>
+</body>
+</html>
