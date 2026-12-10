@@ -97,7 +97,7 @@ TuringLab/
 Clone the repository:
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/TuringLab.git
+git clone https://github.com//TuringLab.git
 cd TuringLab
 ```
 
